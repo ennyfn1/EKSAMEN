@@ -15,7 +15,7 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// Элементы интерфейса
+
 const authScreen = document.getElementById('auth-screen');
 const clientScreen = document.getElementById('client-screen');
 const agentScreen = document.getElementById('agent-screen');
@@ -25,7 +25,7 @@ const userRoleSpan = document.getElementById('user-role');
 
 let currentUser = null;
 
-// --- АВТОРИЗАЦИЯ ---
+
 document.getElementById('login-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const email = document.getElementById('login-email').value;
@@ -72,7 +72,7 @@ function showScreen(screen) {
     if (screen === 'agent') { agentScreen.classList.remove('hidden'); userInfo.classList.remove('hidden'); }
 }
 
-// --- ITIL ОПЕРАЦИИ (НОВЫЙ ВАРИАНТ СБОРКИ ИНТЕРФЕЙСА) ---
+
 
 document.getElementById('ticket-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -96,7 +96,7 @@ document.getElementById('ticket-form').addEventListener('submit', async (e) => {
     }
     });
 
-// Отображение для сотрудника (Сортировка по дате создания)
+
 function loadClientTickets(uid) {
     const q = query(collection(db, "tickets"), where("userId", "==", uid), orderBy("createdAt", "desc"));
     onSnapshot(q, (snapshot) => {
@@ -107,7 +107,7 @@ function loadClientTickets(uid) {
             return;
         }
 
-        // Более профессиональный метод сборки интерфейса без постоянного innerHTML +=
+
         list.innerHTML = snapshot.docs.map(docSnapshot => {
             const t = docSnapshot.data();
             return `
@@ -127,7 +127,7 @@ function loadClientTickets(uid) {
     });
 }
 
-// Отображение для IT-Консультанта
+
 function loadAgentTickets() {
     const q = query(collection(db, "tickets"), orderBy("createdAt", "desc"));
     onSnapshot(q, (snapshot) => {
