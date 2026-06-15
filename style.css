@@ -1,0 +1,119 @@
+:root {
+    --bg-color: #717888;
+    --card-bg: #1e293b;
+    --text-color: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #38bdf8;
+    --primary-hover: #0ea5e9;
+    --border: #334155;
+    
+    --status-ny: #ef4444;
+    --status-arbeid: #f59e0b;
+    --status-lost: #10b981;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+/* Навигационная панель */
+.navbar {
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 0;
+}
+.nav-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+.brand { font-size: 1.2rem; font-weight: bold; }
+.user-badge { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+.badge { background: #475569; padding: 3px 8px; border-radius: 12px; font-size: 0.8rem; }
+.btn-logout { background: none; border: none; cursor: pointer; font-size: 1.2rem; }
+
+/* Контейнер и карточки */
+.container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+.glass-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+.subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: -10px; margin-bottom: 20px; }
+.section-title { margin-top: 40px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+
+/* Формы и инпуты */
+.input-group { margin-bottom: 15px; }
+.input-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 5px; }
+input, textarea, select {
+    width: 100%;
+    background-color: #181b23;
+    border: 1px solid var(--border);
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+}
+input:focus, textarea:focus, select:focus { border-color: var(--primary); outline: none; }
+
+/* Кнопки */
+.btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+    font-weight: bold;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+/* Сетка карточек заявок */
+.tickets-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+.ticket-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+.ticket-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 4px; height: 100%;
+}
+.t-ny::before { background-color: var(--status-ny); }
+.t-arbeid::before { background-color: var(--status-arbeid); }
+.t-lost::before { background-color: var(--status-lost); }
+
+.ticket-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.ticket-header h4 { margin: 0; font-size: 1.1rem; }
+.category-tag { background: #334155; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; color: var(--primary); }
+.ticket-desc { color: var(--text-muted); font-size: 0.95rem; margin: 10px 0; }
+.ticket-footer { font-size: 0.85rem; color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; margin-top: 15px; }
+
+/* Кнопки действий ITIL */
+.actions { display: flex; gap: 10px; }
+.btn-action { background: #23232a; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+.btn-action:hover { background: #cfd2d5; }
+
+.hidden { display: none !important; }
+.error-msg { color: var(--status-ny); font-size: 0.9rem; margin-top: 10px; }
+.animate-fade { animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }

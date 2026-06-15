@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brønnøy kommune — IT Service Desk v2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="nav-container">
+            <span class="brand"> Brønnøy Ungdomsskole - IT Service Desk</span>
+            <div id="user-info" class="user-badge hidden">
+                <span id="user-email"></span> 
+                <span id="user-role" class="badge"></span>
+                <button id="logout-btn" class="btn-logout">Log out</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <section id="auth-screen" class="glass-card">
+            <h2>Logg inn</h2>
+            <p class="subtitle">ITIL-basert hendelseshåndtering</p>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>E-postadresse</label>
+                    <input type="email" id="login-email" placeholder="navn@bronnoy.kommune.no" required>
+                </div>
+                <div class="input-group">
+                    <label>Passord</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primary">Verifiser og logg inn</button>
+            </form>
+            <p id="auth-error" class="error-msg"></p>
+        </section>
+
+        <section id="client-screen" class="hidden animate-fade">
+            <div class="glass-card">
+                <h3> Meld ny IT-feil</h3>
+                <form id="ticket-form">
+                    <div class="input-group">
+                        <input type="text" id="ticket-title" placeholder="Hva er problemet? (f.eks. Ingen nettverk på skolen)" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <select id="ticket-category">
+                            <option value=" Innlogging"> Innlogging </option>
+                            <option value=" Prosjektor"> Prosjektor</option>
+                            <option value=" Nettverk & WiFi"> Nettverk & WiFi</option>
+                            <option value=" PC"> PC</option>
+                            <option value=" Annet / Brukerstøtte"> Annet / Brukerstøtte</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <select id="ticket-user-type">
+                            <option value="Elev">Elev</option>
+                            <option value="Lærer">Lærer</option>
+                            <option value="Administrasjon">Administrasjon</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <textarea id="ticket-desc" placeholder="Beskriv feilen" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Opprett ITIL-hendelse</button>
+                </form>
+            </div>
+
+            <h3 class="section-title">Mine registrerte saker</h3>
+            <div id="client-tickets-list" class="tickets-grid"></div>
+        </section>
+
+        <section id="agent-screen" class="hidden animate-fade">
+            <h3 class="section-title"> Aktive hendelser</h3>
+            <div id="agent-tickets-list" class="tickets-grid"></div>
+        </section>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
